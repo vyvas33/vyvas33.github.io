@@ -28,14 +28,24 @@ ninja.data = [{
           description: "A modular center-articulated multi-modal robot for complex environments",
           section: "Projects",handler: () => {
               window.location.href = "/projects/articulated_mobile_robot/";
+            },},{id: "projects-briskvla",
+          title: 'BriskVLA',
+          description: "Making a robot foundation model generate actions 42% faster",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/briskvla/";
+            },},{id: "projects-crazymusician",
+          title: 'CrazyMusician',
+          description: "A quadrotor that taps out a melody on time while rejecting wind",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/crazymusician/";
             },},{id: "projects-gesture-controlled-sma-actuated-robotic-hand",
           title: 'Gesture Controlled SMA Actuated Robotic Hand',
-          description: "A robotic hand actuated by shape memory alloy springs and controlled using a gesture glove.",
+          description: "A robotic hand actuated by shape memory alloy springs and controlled using a gesture glove",
           section: "Projects",handler: () => {
               window.location.href = "/projects/gesture_controlled_sma_robotic_hand/";
             },},{id: "projects-locomimic",
           title: 'LocoMimic',
-          description: "Learning to walk using reinforcement learning.",
+          description: "Learning to walk using reinforcement learning",
           section: "Projects",handler: () => {
               window.location.href = "/projects/locomimic/";
             },},{id: "projects-neuromuscular-models",
@@ -48,11 +58,6 @@ ninja.data = [{
           description: "Sensing, estimation and control for a powered knee-ankle prosthesis",
           section: "Projects",handler: () => {
               window.location.href = "/projects/prosthesis/";
-            },},{id: "projects-heat-transfer-characteristics-of-synthetic-jets",
-          title: 'Heat Transfer Characteristics of Synthetic Jets',
-          description: "An experimental study of elliptic synthetic jets with high aspect ratios",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/synthetic_jets/";
             },},{
         id: 'social-email',
         title: 'email',
