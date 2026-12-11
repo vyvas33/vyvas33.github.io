@@ -2,14 +2,17 @@
 layout: page
 title: Neuromuscular Models
 description: "Hill-type muscle models and reflex-driven hopping"
-importance: 4
+importance: 6
 category: work
+thumbnail: assets/img/thumbs/neuromuscular_models.jpg
 github: vyvas33/hopping_model
 ---
 
+Legged robots and prostheses need controllers that produce efficient, stable motion, and biological muscles do this through their own mechanics and reflexes. Hopping is the simplest bouncing gait, so it is a good place to study those reflexes. The objective of this project was to build a muscle-reflex model of hopping, and to check that a single muscle with reflex feedback is enough to produce stable hopping. The same principles can later drive the legs of a robot or a prosthesis.
+
 **My role:** I implemented a simulation of vertical hopping in Python, with a Hill-type muscle model and a reflex controller, based on Geyer, Seyfarth and Blickhan (2003) [1].
 
-Legged robots and prostheses need controllers that produce efficient, stable motion, and biological muscles do this through their own mechanics and reflexes. Hopping is the simplest bouncing gait, so it is a good place to study those reflexes. The objective of this project was to build a muscle-reflex model of hopping, and to check that a single muscle with reflex feedback is enough to produce stable hopping. The same principles can later drive the legs of a robot or a prosthesis.
+**Skills:** Muscle modeling · Reflex control · Python simulation
 
 ![Muscle Animation](https://raw.githubusercontent.com/vyvas33/muscle_model/main/muscle_animation.gif)
 

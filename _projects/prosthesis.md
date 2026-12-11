@@ -4,6 +4,7 @@ title: Robotic Lower-Limb Prosthesis Control
 description: "Sensing, estimation and control for a powered knee-ankle prosthesis"
 importance: 1
 category: work
+thumbnail: assets/img/thumbs/prosthesis.jpg
 github: vyvas33/cmu_leg
 _styles: |
   .post img {
@@ -18,6 +19,8 @@ Legged Systems Group, Robotics Institute | Carnegie Mellon University | Ongoing<
 
 Amputees spend more energy walking than able-bodied people, and mechanically passive prostheses make this worse. Active prostheses can help by performing positive work while walking. But high-level decisions are needed to control the behavior of the prosthesis, and these depend on the state of the robotic leg as well as the human's intent. The goal of this project is to build that controller for a powered knee-ankle prosthesis, so that it works across walking speeds and feels comfortable to the user.
 
+**Skills:** State estimation · Neuromuscular control · Series elastic actuator control · EtherCAT · Hardware testing
+
 <div class="row justify-content-sm-center">
     <div class="col-12 mt-3 mt-md-0">
         {% include video.liquid path="assets/video/prosthesis_walking_v2.mp4" class="img-fluid rounded z-depth-1" controls=true autoplay=true loop=true muted=true %}
@@ -27,13 +30,13 @@ Amputees spend more energy walking than able-bodied people, and mechanically pas
     Walking on the treadmill
 </div>
 
-### Design
+### Approach
 
-I implement two high-level controllers: the bioinspired **Neuromuscular Control** for the stance phase of walking, and **Minimum Jerk Control** for the swing phase. The high-level controller consumes the prosthesis state as well as human hip features to make control decisions. To get those hip features, I implement an **Error State Kalman Filter** that estimates the hip angle and position by fusing two IMUs.
+I implement two high-level controllers, the bioinspired **Neuromuscular Control** for the stance phase of walking, and **Minimum Jerk Control** for the swing phase. The high-level controller consumes the prosthesis state as well as human hip features to make control decisions. To get those hip features, I implement an **Error State Kalman Filter** that estimates the hip angle and position by fusing two IMUs.
 
 ### Hardware
 
-The leg itself was designed and built in earlier work in the lab [1]. The motors on the leg are controlled by Elmo motor drives, one each for the knee and ankle. Ground reaction sensors and two encoders per joint feed a custom MCU. The drives and the MCU talk to a Jetson Orin over EtherCAT, which I built on PySOEM, a Python library. Raw sensor data goes into the state estimator, the estimator's output goes to the high-level controller, and the low-level controller uses that to command the motors.
+The leg itself was designed and built in earlier work in the lab [1]. The motors on the leg are controlled by Elmo motor drives, one each for the knee and ankle. Ground reaction sensors and two encoders per joint feed a custom MCU. The drives and the MCU talk to a Jetson Orin over EtherCAT, through an interface I built on PySOEM, a Python library. Raw sensor data goes into the state estimator, the estimator's output goes to the high-level controller, and the low-level controller uses that to command the motors.
 
 <div class="row justify-content-sm-center">
     <div class="col-sm-8 mt-3 mt-md-0">
@@ -44,7 +47,7 @@ The leg itself was designed and built in earlier work in the lab [1]. The motors
      CMU Powered Prosthesis Leg
 </div>
 
-Both joints are series-elastic: the joint and the motor are connected through a spring, which lets us measure torque for free, from the spring deflection rather than a dedicated torque sensor. The low-level controller I implemented is velocity-based SEA control. It computes a velocity command and a feedforward torque from a dynamic model of the rotor, and sends the velocity command to the drives in velocity mode.
+Both joints are series-elastic. The joint and the motor are connected through a spring, which lets us measure torque for free, from the spring deflection rather than a dedicated torque sensor. The low-level controller I implemented is velocity-based SEA control. It computes a velocity command and a feedforward torque from a dynamic model of the rotor, and sends the velocity command to the drives in velocity mode.
 
 <!-- <div class="row justify-content-sm-center">
     <div class="col-12 mt-3 mt-md-0">
@@ -61,7 +64,7 @@ The pose of the human thigh is estimated by an Error State Kalman Filter [2, 3] 
 
 ### Control
 
-The Neuromuscular controller [6] is model-based and computes stance-phase joint torques by simulating muscles and neural pathways. It was first applied to a powered prosthesis on this platform in [1]. We simulate three muscle groups: the Vasti, Gastrocnemius and Soleus. From the current joint angles and the hip angle, the muscles generate forces, and the moment arms turn those forces into desired torques. The velocity-based SEA control then tracks the torques.
+The Neuromuscular controller [6] is model-based and computes stance-phase joint torques by simulating muscles and neural pathways. It was first applied to a powered prosthesis on this platform in [1]. We simulate three muscle groups, the Vasti, Gastrocnemius and Soleus. From the current joint angles and the hip angle, the muscles generate forces, and the moment arms turn those forces into desired torques. The velocity-based SEA control then tracks the torques.
 
 During swing, the controller computes minimum-jerk reference trajectories for the knee and ankle, where jerk is the rate of change of acceleration. If we use the Euler-Lagrange equation to find the minimum, the trajectory turns out to be a quintic polynomial, so it costs almost nothing to compute in real time.
 

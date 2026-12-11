@@ -1,30 +1,36 @@
 ---
 layout: page
 title: LocoMimic
-description: "Learning to walk using reinforcement learning."
-importance: 2
+description: "Learning to walk using reinforcement learning"
+importance: 3
 category: work
+thumbnail: assets/img/thumbs/locomimic.jpg
 github: vyvas33/loco_mimic
 ---
 
 <p class="text-muted" style="font-size: 0.9rem;">
-Introduction to Robot Learning course project | Carnegie Mellon University | Spring 2026<br>
-<strong>My focus:</strong> off-policy RL
+Introduction to Robot Learning course project | Carnegie Mellon University | Spring 2026
 </p>
 
 > On a single environment, SAC matched and beat PPO at equal environment interactions, but scaling to thousands of parallel environments made it collapse mid-training. With a combination of fixes, **MeanSAC** eliminated the collapses and raised mean return from 13.3 to 30.0.
 
-Teaching a robot to walk is hard. Teaching it to walk like a human is harder. Most locomotion and whole body controller approaches rely on hand-crafted reward functions that tell the robot what good walking looks like, stay upright, move forward, don't fall. We take a different approach. Instead of defining walking, we show it. The robot learns to imitate the motion directly from a clip.
+Humanoid robots that move like people could work in the spaces built for people, like homes, hospitals and factories. Teaching a robot to walk is hard. Teaching it to walk like a human is harder. Most locomotion and whole-body control approaches rely on hand-crafted reward functions that tell the robot what good walking looks like, such as staying upright, moving forward and not falling. We take a different approach. Instead of defining walking, we show it. The robot learns to imitate the motion directly from a clip. The goal of this project was to train a humanoid to walk by imitating human motion, and to compare on-policy and off-policy reinforcement learning for it.
+
+**My focus:** off-policy RL
+
+**Skills:** Reinforcement learning · Soft Actor-Critic · MuJoCo · Humanoid locomotion
+
+### Approach
 
 We train a policy using reinforcement learning on the Unitree G1 humanoid in MuJoCo. The reward function is built on ideas from DeepMimic [1] and BeyondMimic [2]. At each timestep the robot is rewarded for how closely its body positions, orientations, and velocities match a reference walking motion from the LAFAN1 dataset [3].
 
-We compare two algorithms, PPO [4] and SAC [5], but my focus was on getting SAC to work. SAC is an off-policy method that learns from stored past experience rather than discarding it after each update, making it substantially more sample efficient than on-policy methods like PPO. The catch is that this efficiency comes with fragility: the critic can overestimate Q-values in ways that quietly poison training.
+We compare two algorithms, PPO [4] and SAC [5], but my focus was on getting SAC to work. SAC is an off-policy method that learns from stored past experience rather than discarding it after each update, making it substantially more sample efficient than on-policy methods like PPO. The catch is that this efficiency comes with fragility. The critic can overestimate Q-values in ways that quietly poison training.
 
-I started small, with a single environment in MuJoCo. At that scale it worked, it matched and even beat PPO for the same number of environment interactions. The problem showed up when I scaled it up. Training fast means running thousands of environments in parallel to collect experience, and at that scale vanilla SAC broke.
+I started small, with a single environment in MuJoCo. At that scale it worked. It matched and even beat PPO for the same number of environment interactions. The problem showed up when I scaled it up. Training fast means running thousands of environments in parallel to collect experience, and at that scale vanilla SAC broke.
 
-Every SAC run followed the same pattern: reward peaks, collapses, and never recovers. Diagnosing it took a mix of architectural changes, training procedure adjustments, and a closer look at how the environment interacts with off-policy learning. The result is MeanSAC, which replaces the standard min-Q target with a mean-Q target and adds LayerNorm to the critic, following recent recipes for fast, stable off-policy RL in humanoid control, FastSAC [6] and FastTD3 [7]. Evaluated after 800 million training steps, these changes raised mean return from 13.3 to 30.0 and mean episode length from 237 to 490 steps.
+### Results
 
-PPO still evaluated higher after the same 800M steps, but the reward was tuned for PPO from the start. At single-environment scale SAC was actually the stronger of the two; the point of MeanSAC was to keep that working once I scaled up.
+Every SAC run followed the same pattern. Reward peaks, collapses, and never recovers. Fixing it took a mix of architectural changes, training procedure adjustments, and a closer look at how the environment interacts with off-policy learning. The result is MeanSAC, which replaces the standard min-Q target with a mean-Q target and adds LayerNorm to the critic, following recent recipes for fast, stable off-policy RL in humanoid control, such as FastSAC [6] and FastTD3 [7]. Evaluated after 800 million training steps, these changes raised mean return from 13.3 to 30.0 and mean episode length from 237 to 490 steps.
 
 <div class="row justify-content-sm-center mt-3">
     <div class="col-sm-10 mt-3 mt-md-0">
@@ -46,6 +52,10 @@ PPO still evaluated higher after the same 800M steps, but the reward was tuned f
         {% include figure.liquid loading="eager" path="assets/img/fast_sac.gif" class="img-fluid rounded z-depth-1" caption="MeanSAC" %}
     </div>
 </div>
+
+### Conclusion and What Next?
+
+At small scale, SAC matched and even beat PPO for the same number of environment interactions. With thousands of parallel environments, its critic misestimated Q-values and training collapsed. Averaging the two critics instead of taking their minimum, and adding LayerNorm to the critic, removed the collapses, and MeanSAC more than doubled both mean return and episode length. PPO still evaluated higher after the same 800M steps, but the reward was tuned for PPO's on-policy updates from the start. A reward and motion sampling designed for off-policy learning could close that gap, so that SAC's sample efficiency carries over to large-scale training. The same imitation pipeline could also train musculoskeletal models of individual amputees, to develop prosthesis controllers in simulation.
 
 <div class="mt-4 text-center">
     For training plots and full results, see the <a href="https://sites.google.com/andrew.cmu.edu/locomimic/" target="_blank">project website</a>. The full report is available <a href="{{ 'assets/pdf/LocoMimic_Report.pdf' | relative_url }}" target="_blank">here</a>.

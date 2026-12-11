@@ -29,6 +29,8 @@ social: true # includes social icons at the bottom of the page
 ---
 Hey! I’m Vyvaswath. I work on control for powered lower-limb prostheses at the [Legged Systems Group](https://sites.google.com/andrew.cmu.edu/ri-lsg/), advised by [Prof. Hartmut Geyer](https://www.cs.cmu.edu/~hgeyer/) at [Carnegie Mellon University](https://www.cmu.edu/)’s Robotics Institute.
 
+I’m broadly interested in learning-based control for prostheses, and in reinforcement learning and vision-language models for humanoid control.
+
 Previously, at [Indian Institute of Science](https://iisc.ac.in), I worked on the design and modeling of an articulated mobile robot for ground and pipe inspection. I completed my undergraduate studies at [Indian Institute of Technology, Indore](https://iiti.ac.in), where I worked on fluid mechanics and [mechatronics](https://people.iiti.ac.in/~palaniia/).
 
 Outside of academics, I enjoy making and performing music, especially Indian fusion and progressive rock.

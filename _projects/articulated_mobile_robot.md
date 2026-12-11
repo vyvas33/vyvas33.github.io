@@ -2,13 +2,12 @@
 layout: page
 title: Articulated Mobile Robot
 description: A modular center-articulated multi-modal robot for complex environments
-importance: 3
+importance: 5
 category: work
+thumbnail: assets/img/thumbs/articulated_mobile_robot.jpg
 github: vyvas33/articulated_mobile_robot
 related_publications: true
 ---
-
-**My role:** I redesigned the robot so it moves reliably in inclined pipes. I also modeled its kinematics and dynamics, simulated them in MATLAB, and prototyped the robot.
 
 <div class="row justify-content-sm-center">
     <div class="col-sm-8 mt-3 mt-md-0">
@@ -21,7 +20,11 @@ related_publications: true
 
 Pipelines carrying gas, water and sewage need constant monitoring for clogging, aging, cracks and corrosion. They often run underground or inside complex infrastructure, which makes them hard and costly to inspect from outside. Inspection robots can reach places people can't, but most are built for just one environment: inside a pipe or on open ground. Many also struggle with bends, T-junctions and vertical sections. The goal of this project was one modular robot that can inspect pipes with bends and then drive over uneven terrain, without swapping hardware.
 
-### Design
+**My role:** I redesigned the robot so it moves reliably in inclined pipes. I also modeled its kinematics and dynamics, simulated them in MATLAB, and prototyped the robot.
+
+**Skills:** Mechanism design · SolidWorks · Lagrangian dynamics · MATLAB · Prototyping
+
+### Approach
 
 The robot has two driven modules, a base and a trailer, connected by a novel 2-DoF joint. A bevel-gear differential driven by two servo motors actuates the joint. On the ground, the robot steers by articulating about the vertical axis, like center-articulated Load-Haul-Dump vehicles. The pitch mode lets it follow bends and climb obstacles inside pipes.
 
