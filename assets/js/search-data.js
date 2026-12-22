@@ -35,14 +35,9 @@ ninja.data = [{
               window.location.href = "/projects/briskvla/";
             },},{id: "projects-crazymusician",
           title: 'CrazyMusician',
-          description: "A quadrotor that taps out a melody on time while rejecting wind",
+          description: "A quadrotor that plays a melody",
           section: "Projects",handler: () => {
               window.location.href = "/projects/crazymusician/";
-            },},{id: "projects-gesture-controlled-sma-actuated-robotic-hand",
-          title: 'Gesture Controlled SMA Actuated Robotic Hand',
-          description: "A robotic hand actuated by shape memory alloy springs and controlled using a gesture glove",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/gesture_controlled_sma_robotic_hand/";
             },},{id: "projects-locomimic",
           title: 'LocoMimic',
           description: "Learning to walk using reinforcement learning",
