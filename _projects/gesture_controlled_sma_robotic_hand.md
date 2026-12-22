@@ -3,6 +3,7 @@ layout: page
 title: Gesture Controlled SMA Actuated Robotic Hand
 description: A robotic hand actuated by shape memory alloy springs and controlled using a gesture glove
 importance: 7
+published: false # hidden for now
 category: work
 thumbnail: assets/img/thumbs/gesture_controlled_sma_robotic_hand.jpg
 github: vyvas33/gesture_controlled_sma_robotic_hand

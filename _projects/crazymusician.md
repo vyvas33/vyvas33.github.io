@@ -1,7 +1,7 @@
 ---
 layout: page
 title: CrazyMusician
-description: "A quadrotor that taps out a melody on time while rejecting wind"
+description: "A quadrotor that plays a melody"
 importance: 4
 category: work
 thumbnail: assets/img/thumbs/crazymusician.jpg
