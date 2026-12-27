@@ -34,7 +34,7 @@ We first designed the controller in simulation as Active Disturbance Rejection C
 
 <div class="row justify-content-sm-center">
     <div class="col-sm-10 mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/crazymusician_block_diagram.png" title="controller block diagram" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/crazymusician_block_diagram.png" title="controller block diagram" class="img-fluid rounded z-depth-0" %}
     </div>
 </div>
 <div class="caption">

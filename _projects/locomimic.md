@@ -34,7 +34,7 @@ Every SAC run followed the same pattern. Reward peaks, collapses, and never reco
 
 <div class="row justify-content-sm-center mt-3">
     <div class="col-sm-10 mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/sac_vs_meansac.png" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/sac_vs_meansac.png" class="img-fluid rounded z-depth-0" %}
     </div>
 </div>
 <div class="caption">
