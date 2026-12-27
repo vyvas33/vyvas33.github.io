@@ -70,7 +70,7 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
     <img class="edu-logo" src="{{ 'assets/img/logos/cmu.png' | relative_url }}" alt="Carnegie Mellon University">
     <div class="edu-body">
       <div class="edu-top"><strong>Carnegie Mellon University</strong><span>Expected May 2027</span></div>
-      <div class="edu-degree">M.S. in Mechanical Engineering, Research · GPA 4.0/4.0</div>
+      <div class="edu-degree">M.S. in Mechanical Engineering, Research&nbsp;· GPA 4.0/4.0</div>
       <div class="edu-courses"><strong>Coursework</strong> <span>Generative AI</span> <span>Robot Learning</span> <span>Optimal Control and Reinforcement Learning</span> <span>Machine Learning and AI for Engineers</span> <span>Robot Dynamics and Analysis</span> <span>Modern Control Theory</span> <span>Advanced Control Systems Integration</span></div>
     </div>
   </div>
@@ -79,7 +79,7 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
     <img class="edu-logo" src="{{ 'assets/img/logos/iiti.png' | relative_url }}" alt="Indian Institute of Technology Indore">
     <div class="edu-body">
       <div class="edu-top"><strong>Indian Institute of Technology Indore</strong><span>Jul 2024</span></div>
-      <div class="edu-degree">B.Tech. in Mechanical Engineering, Minor in Astronomy · GPA 9.0/10</div>
+      <div class="edu-degree">B.Tech. in Mechanical Engineering, Minor in Astronomy&nbsp;· GPA 9.0/10</div>
       <div class="edu-courses"><strong>Coursework</strong> <span>Spacecraft Attitude Dynamics and Control</span> <span>Instrumentation and Control</span> <span>Kinematics and Dynamics of Machines</span> <span>Numerical Methods</span> <span>Linear Algebra and Differential Equations</span></div>
     </div>
   </div>
@@ -109,9 +109,16 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
   .edu-courses { margin-top: 0.35rem; font-size: 0.92rem; }
   .edu-courses strong { margin-right: 0.4rem; }
   .edu-courses span { white-space: nowrap; }
-  .edu-courses span:not(:last-child)::after { content: " ·"; }
+  .edu-courses span:not(:last-child)::after { content: "\00a0·"; }
   .edu-list { margin: 0.35rem 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
-  .edu-list li > span:first-child { display: inline-block; min-width: 0; }
   .edu-list li { position: relative; padding-right: 6rem; }
   .edu-date { position: absolute; right: 0; top: 0; opacity: 0.75; white-space: nowrap; font-size: 1rem; }
+  @media (max-width: 575.98px) {
+    .edu-row { align-items: flex-start; gap: 0.9rem; }
+    .edu-logo { flex: 0 0 52px; width: 52px; min-width: 52px; max-width: 52px; height: 52px; padding: 3px; border-radius: 8px; }
+    .edu-top { flex-direction: column; gap: 0; }
+    .edu-courses span { white-space: normal; }
+    .edu-list li { padding-right: 0; }
+    .edu-date { position: static; display: block; font-size: 0.85rem; }
+  }
 </style>
