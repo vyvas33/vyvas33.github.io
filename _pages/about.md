@@ -55,6 +55,14 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
       <div class="edu-courses">Design and modeling of an articulated robot for ground and pipe inspection · <a href="{{ '/projects/articulated_mobile_robot/' | relative_url }}">project</a></div>
     </div>
   </div>
+  <div class="edu-row">
+    <img class="edu-logo" src="{{ 'assets/img/logos/zebu.png' | relative_url }}" alt="Zebu Intelligent Systems">
+    <div class="edu-body">
+      <div class="edu-top"><strong>Zebu Intelligent Systems</strong><span>May 2023 – Jul 2023</span></div>
+      <div class="edu-degree">Mechanical Intern</div>
+      <div class="edu-courses">Design and prototyping of a surveillance helicopter with Pixhawk flight controller integration</div>
+    </div>
+  </div>
 
   <h2 class="edu-h2">Education</h2>
 
