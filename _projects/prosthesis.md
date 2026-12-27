@@ -70,7 +70,7 @@ During swing, the controller computes minimum-jerk reference trajectories for th
 
 ### Evaluation
 
-I tested the Error State Kalman Filter offline against previously logged data before putting it on the leg. I then tested the controllers by walking with the prosthesis on a split-belt instrumented treadmill. A bypass socket lets able-bodied individuals use the prosthesis. The control is independent of walking speed, and I tested it at speeds from 0.7 to 1.3 m/s. The most common source of control errors was the state machine that switches between swing and stance based on contact.
+I tested the Error State Kalman Filter offline against previously logged data before putting it on the leg. I then tested the controllers by walking with the prosthesis on a split-belt instrumented treadmill. A bypass socket lets able-bodied individuals use the prosthesis. The control is independent of walking speed, and I tested it at speeds from 0.7 to 1.2 m/s. The most common source of control errors was the state machine that switches between swing and stance based on contact.
 
 ### Conclusion and What Next?
 
