@@ -27,7 +27,7 @@ back_to_top: true # set to false to disable the back to top button
 # -----------------------------------------------------------------------------
 # Theme
 # -----------------------------------------------------------------------------
-# Force dark mode as the default in Al-Folio
+# Light mode is the default for first-time visitors (set in assets/js/theme.js)
 
 
 
