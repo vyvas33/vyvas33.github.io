@@ -36,7 +36,27 @@ Previously, at [Indian Institute of Science](https://iisc.ac.in), I worked on th
 Outside of academics, I enjoy making and performing music, especially Indian fusion and progressive rock.
 
 <div class="edu" markdown="0">
-  <h2>Education</h2>
+  <h2>Experience</h2>
+
+  <div class="edu-row">
+    <img class="edu-logo" src="{{ 'assets/img/logos/cmu.png' | relative_url }}" alt="Carnegie Mellon University">
+    <div class="edu-body">
+      <div class="edu-top"><strong>Legged Systems Group, Carnegie Mellon University</strong><span>Oct 2025 – Present</span></div>
+      <div class="edu-degree">Graduate Researcher, advised by Prof. Hartmut Geyer</div>
+      <div class="edu-courses">Control and state estimation for a powered knee-ankle prosthesis · <a href="{{ '/projects/prosthesis/' | relative_url }}">project</a></div>
+    </div>
+  </div>
+
+  <div class="edu-row">
+    <img class="edu-logo" src="{{ 'assets/img/logos/iisc.png' | relative_url }}" alt="Indian Institute of Science">
+    <div class="edu-body">
+      <div class="edu-top"><strong>Indian Institute of Science</strong><span>Jul 2024 – Mar 2025</span></div>
+      <div class="edu-degree">Research Intern</div>
+      <div class="edu-courses">Design and modeling of an articulated robot for ground and pipe inspection · <a href="{{ '/projects/articulated_mobile_robot/' | relative_url }}">project</a></div>
+    </div>
+  </div>
+
+  <h2 class="edu-h2">Education</h2>
 
   <div class="edu-row">
     <img class="edu-logo" src="{{ 'assets/img/logos/cmu.png' | relative_url }}" alt="Carnegie Mellon University">
@@ -55,17 +75,29 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
       <div class="edu-courses"><strong>Coursework</strong> <span>Spacecraft Attitude Dynamics and Control</span> <span>Instrumentation and Control</span> <span>Kinematics and Dynamics of Machines</span> <span>Numerical Methods</span> <span>Linear Algebra and Differential Equations</span></div>
     </div>
   </div>
+
+  <h2 class="edu-h2">Teaching</h2>
+
+  <div class="edu-row">
+    <img class="edu-logo" src="{{ 'assets/img/logos/cmu.png' | relative_url }}" alt="Carnegie Mellon University">
+    <div class="edu-body">
+      <div class="edu-top"><strong>Carnegie Mellon University</strong></div>
+      <div class="edu-degree">Teaching Assistant</div>
+      <div class="edu-courses"><span>Robot Dynamics and Analysis</span> <span>Mechanical Systems Experimentation</span></div>
+    </div>
+  </div>
 </div>
 
 <style>
   .edu { clear: both; padding-top: 1rem; padding-bottom: 1.5rem; }
   .edu-row { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.4rem; }
   .edu-row > * { margin-top: 0 !important; margin-bottom: 0 !important; }
-  .edu-logo { flex: 0 0 84px; width: 84px; height: 84px; object-fit: contain; background: #fff; border-radius: 50%; padding: 7px; }
+  .edu-logo { flex: 0 0 84px; box-sizing: border-box; width: 84px; min-width: 84px; max-width: 84px; height: 84px; object-fit: contain; background: #fff; border-radius: 10px; padding: 5px; }
   .edu-body { flex: 1; min-width: 0; }
   .edu-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .edu-top span { opacity: 0.75; white-space: nowrap; }
   .edu-degree { font-style: italic; }
+  .edu-h2 { margin-top: 1.25rem; }
   .edu-courses { margin-top: 0.35rem; font-size: 0.92rem; }
   .edu-courses strong { margin-right: 0.4rem; }
   .edu-courses span { white-space: nowrap; }
