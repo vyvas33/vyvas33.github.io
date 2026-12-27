@@ -13,7 +13,7 @@ Advanced Control Systems Integration (24-774) course project | Carnegie Mellon U
 
 <div class="row justify-content-sm-center">
     <div class="col-12 mt-3 mt-md-0">
-        {% include video.liquid path="assets/video/crazymusician_best_run.mp4" class="img-fluid rounded z-depth-1" controls=true autoplay=true loop=true muted=true %}
+        {% include video.liquid path="assets/video/crazymusician_best_run.mp4" class="img-fluid rounded z-depth-1" controls=true loop=true %}
     </div>
 </div>
 <div class="caption">

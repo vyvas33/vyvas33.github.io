@@ -68,6 +68,8 @@ The Neuromuscular controller [6] is model-based and computes stance-phase joint 
 
 During swing, the controller computes minimum-jerk reference trajectories for the knee and ankle, where jerk is the rate of change of acceleration. If we use the Euler-Lagrange equation to find the minimum, the trajectory turns out to be a quintic polynomial, so it costs almost nothing to compute in real time.
 
+I also implemented a learning-based swing controller [7] on the leg. A small neural network, trained on able-bodied walking data, takes the last 100 ms of hip and knee motion from the state estimator and predicts the knee's next 100 ms. It predicts again every 50 ms during swing, so the knee can follow changes in the user's intent within a single step, without a camera or hand-tuned rules.
+
 ### Evaluation
 
 I tested the Error State Kalman Filter offline against previously logged data before putting it on the leg. I then tested the controllers by walking with the prosthesis on a split-belt instrumented treadmill. A bypass socket lets able-bodied individuals use the prosthesis. The control is independent of walking speed, and I tested it at speeds from 0.7 to 1.2 m/s. The most common source of control errors was the state machine that switches between swing and stance based on contact.
@@ -88,5 +90,6 @@ The controllers work on hardware across the speeds I tested. However, they mainl
 4. I. Skog, P. Handel, J.-O. Nilsson, J. Rantakokko. "Zero-Velocity Detection - An Algorithm Evaluation." *IEEE Transactions on Biomedical Engineering*, 2010.
 5. J. Tao et al. "An enhanced foot-mounted PDR method with adaptive ZUPT and multi-sensors fusion for seamless pedestrian navigation." *GPS Solutions*, 2022.
 6. H. Geyer, H. Herr. "A Muscle-Reflex Model That Encodes Principles of Legged Mechanics Produces Human Walking Dynamics and Muscle Activities." *IEEE Transactions on Neural Systems and Rehabilitation Engineering*, 2010.
+7. H. Xing. "Continuous and Adaptive Lower-Limb Prosthesis Control Through Integration of Intent and Environmental Information." PhD thesis, Mechanical Engineering, Carnegie Mellon University, 2025.
 
 </div>
