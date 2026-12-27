@@ -34,3 +34,40 @@ I’m broadly interested in learning-based control for prostheses, and in reinfo
 Previously, at [Indian Institute of Science](https://iisc.ac.in), I worked on the design and modeling of an articulated mobile robot for ground and pipe inspection. I completed my undergraduate studies at [Indian Institute of Technology, Indore](https://iiti.ac.in), where I worked on fluid mechanics and [mechatronics](https://people.iiti.ac.in/~palaniia/).
 
 Outside of academics, I enjoy making and performing music, especially Indian fusion and progressive rock.
+
+<div class="edu" markdown="0">
+  <h2>Education</h2>
+
+  <div class="edu-row">
+    <img class="edu-logo" src="{{ 'assets/img/logos/cmu.png' | relative_url }}" alt="Carnegie Mellon University">
+    <div class="edu-body">
+      <div class="edu-top"><strong>Carnegie Mellon University</strong><span>Expected May 2027</span></div>
+      <div class="edu-degree">M.S. in Mechanical Engineering, Research · GPA 4.0/4.0</div>
+      <div class="edu-courses"><strong>Coursework</strong> <span>Generative AI</span> <span>Robot Learning</span> <span>Optimal Control and Reinforcement Learning</span> <span>Machine Learning and AI for Engineers</span> <span>Robot Dynamics and Analysis</span> <span>Modern Control Theory</span> <span>Advanced Control Systems Integration</span></div>
+    </div>
+  </div>
+
+  <div class="edu-row">
+    <img class="edu-logo" src="{{ 'assets/img/logos/iiti.png' | relative_url }}" alt="Indian Institute of Technology Indore">
+    <div class="edu-body">
+      <div class="edu-top"><strong>Indian Institute of Technology Indore</strong><span>Jul 2024</span></div>
+      <div class="edu-degree">B.Tech. in Mechanical Engineering, Minor in Astronomy · GPA 9.0/10</div>
+      <div class="edu-courses"><strong>Coursework</strong> <span>Spacecraft Attitude Dynamics and Control</span> <span>Instrumentation and Control</span> <span>Kinematics and Dynamics of Machines</span> <span>Numerical Methods</span> <span>Linear Algebra and Differential Equations</span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .edu { clear: both; padding-top: 1rem; padding-bottom: 1.5rem; }
+  .edu-row { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.4rem; }
+  .edu-row > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  .edu-logo { flex: 0 0 84px; width: 84px; height: 84px; object-fit: contain; background: #fff; border-radius: 50%; padding: 7px; }
+  .edu-body { flex: 1; min-width: 0; }
+  .edu-top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .edu-top span { opacity: 0.75; white-space: nowrap; }
+  .edu-degree { font-style: italic; }
+  .edu-courses { margin-top: 0.35rem; font-size: 0.92rem; }
+  .edu-courses strong { margin-right: 0.4rem; }
+  .edu-courses span { white-space: nowrap; }
+  .edu-courses span:not(:last-child)::after { content: " ·"; }
+</style>
