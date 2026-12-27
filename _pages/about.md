@@ -83,7 +83,7 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
     <div class="edu-body">
       <div class="edu-top"><strong>Carnegie Mellon University</strong></div>
       <div class="edu-degree">Teaching Assistant</div>
-      <div class="edu-courses"><span>Robot Dynamics and Analysis</span> <span>Mechanical Systems Experimentation</span></div>
+      <ul class="edu-list"><li><span>Robot Dynamics and Analysis</span><span class="edu-date">Fall 2026</span></li><li><span>Mechanical Systems Experimentation</span><span class="edu-date">Fall 2025</span></li></ul>
     </div>
   </div>
 </div>
@@ -102,4 +102,8 @@ Outside of academics, I enjoy making and performing music, especially Indian fus
   .edu-courses strong { margin-right: 0.4rem; }
   .edu-courses span { white-space: nowrap; }
   .edu-courses span:not(:last-child)::after { content: " ·"; }
+  .edu-list { margin: 0.35rem 0 0; padding-left: 1.1rem; font-size: 0.92rem; }
+  .edu-list li > span:first-child { display: inline-block; min-width: 0; }
+  .edu-list li { position: relative; padding-right: 6rem; }
+  .edu-date { position: absolute; right: 0; top: 0; opacity: 0.75; white-space: nowrap; font-size: 1rem; }
 </style>
